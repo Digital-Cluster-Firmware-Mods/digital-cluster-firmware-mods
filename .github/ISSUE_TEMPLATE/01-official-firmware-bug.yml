@@ -1,0 +1,150 @@
+name: Official firmware bug
+description: Report a bug in a cluster's original vendor firmware
+title: "[Official FW] "
+labels: ["bug", "official-firmware"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for bugs in the cluster's original firmware, as supplied by the vendor.
+
+  - type: input
+    id: cluster_brand
+    attributes:
+      label: Cluster brand
+      description: As shown on the unit, box, boot screen or listing.
+    validations:
+      required: true
+
+  - type: input
+    id: cluster_model
+    attributes:
+      label: Cluster model / part number
+      description: As shown on the unit's label, box or listing.
+    validations:
+      required: true
+
+  - type: input
+    id: hardware_revision
+    attributes:
+      label: Hardware / board revision
+      description: Printed on the board or label, if known.
+    validations:
+      required: false
+
+  - type: input
+    id: firmware_version
+    attributes:
+      label: Firmware version
+      description: As shown in the cluster's settings or about screen.
+    validations:
+      required: true
+
+  - type: input
+    id: firmware_build_date
+    attributes:
+      label: Firmware build date
+      description: If shown alongside the version.
+    validations:
+      required: false
+
+  - type: input
+    id: kernel_version
+    attributes:
+      label: Kernel version
+      description: Output of `uname -a`, if you have shell access.
+    validations:
+      required: false
+
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle
+      description: Make, model, generation and year.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: firmware_state
+    attributes:
+      label: Firmware state
+      options:
+        - Stock, as supplied
+        - Stock, updated by vendor OTA
+        - Stock, updated manually
+        - Mods applied (list below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: mods_applied
+    attributes:
+      label: Mods applied
+      description: Only if you selected "Mods applied" above.
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: A clear description of the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Often
+        - Sometimes
+        - Happened once
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste any relevant log output. It will be formatted as code automatically.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots / video
+      description: Drag and drop files here.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have searched existing issues and this has not already been reported.
+          required: true
+        - label: I have removed personal information (VIN, location, Wi-Fi details) from logs and screenshots.
+          required: true
