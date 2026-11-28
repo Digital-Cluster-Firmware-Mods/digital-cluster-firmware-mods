@@ -1,0 +1,12 @@
+# Example scenario for mcu.py (-e MCU_SCRIPT=/stack/scenario_drive.txt). Time = seconds after data-stream start (SYS_CONN).
+# Note: under QEMU passat needs ~300 frames (~5 min) after "acc on" to reach normal operation (state 8); keys only work then.
+0    acc on; speed 0; rpm 0; coolant 20; temp 12; fuel 42 55
+20   rpm 850                      # engine idling
+40   coolant 45
+360  rpm 1800; speed 30; coolant 70
+400  rpm 2500; speed 60; coolant 85
+440  rpm 3200; speed 100; coolant 90
+500  wheel down                   # stalk: next entry
+520  wheel right                  # change view
+560  rpm 2000; speed 80
+620  rpm 900; speed 0
